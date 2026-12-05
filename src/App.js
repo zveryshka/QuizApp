@@ -3,18 +3,22 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import TestQuestion from "./components/TestQuestion";
 import StartQuiz from "./components/StartQuiz";
+import QuizResults from "./components/QuizResults";
 
 export default class App extends Component {
     constructor(props) {
         super(props)
         this.state = {
             isQuizStarted: false,
-            questionNumber: 0
+            questionNumber: 0,
+            answers: [],
+            showResults: false
         }
         this.StartQuiz = this.StartQuiz.bind(this)
         this.nextQuestion = this.nextQuestion.bind(this)
         this.prevQuestion = this.prevQuestion.bind(this)
         this.StopQuiz = this.StopQuiz.bind(this)
+        this.tryAgain = this.tryAgain.bind(this)
     }
 
     quiz1 = {
@@ -95,8 +99,12 @@ export default class App extends Component {
         this.setState(prev => ({ questionNumber: prev.questionNumber - 1 }))
     }
 
-    StopQuiz() {
-        this.setState({ isQuizStarted: false })
+    StopQuiz(answers) {
+        this.setState({ isQuizStarted: false, questionNumber: 0, answers, answers, showResults: true })
+    }
+
+    tryAgain(){
+        this.setState(prev => ({showResults: false, answers: []}))
     }
 
     render() {
@@ -104,7 +112,7 @@ export default class App extends Component {
             <>
                 <Header />
                 <main>
-                    {this.state.isQuizStarted ? (<TestQuestion
+                    {!this.state.showResults ? this.state.isQuizStarted ? (<TestQuestion
                         questionId={this.quiz1.questions[this.state.questionNumber].question}
                         questionText={this.quiz1.questions[this.state.questionNumber].questionText}
                         answers={this.quiz1.questions[this.state.questionNumber].answers}
@@ -116,7 +124,11 @@ export default class App extends Component {
                         name={this.quiz1.name}
                         description={this.quiz1.description}
                         StartQuiz={this.StartQuiz}
-                    />)}
+                    />):
+                    <QuizResults quiz={this.quiz1}
+                        results={this.state.answers} 
+                        tryAgain={this.tryAgain}
+                    />}
 
 
                 </main>

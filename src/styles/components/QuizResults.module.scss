@@ -1,0 +1,18 @@
+@use "../base/color" as color;
+@use "../base/mixins" as mixins;
+@import "bootstrap/scss/bootstrap";
+
+
+.wrapper{
+    width: fit-content;
+    margin: 2rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+
+    button{
+        @extend .btn;
+        @extend .btn-primary;
+    }
+}
