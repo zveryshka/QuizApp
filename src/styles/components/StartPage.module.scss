@@ -1,0 +1,19 @@
+.wrapper{
+    max-width: 1024px;
+    margin: 2rem auto;
+    text-align: center;
+
+    .grid{
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1rem;
+
+        .item{
+            background-color: rgba($color: #000000, $alpha: 0.5);
+            color: white;
+            padding: 1px;
+            border-radius: 0.5rem;
+            cursor: pointer;
+        }
+    }
+}

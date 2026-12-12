@@ -15,4 +15,16 @@
         @extend .btn;
         @extend .btn-primary;
     }
+
+    .correct{
+        color: green;
+        font-weight: bold;
+        list-style-type: "✅";
+    }
+
+    .wrong{
+        color: red;
+        font-weight: bold;
+        list-style-type: "❌";
+    }
 }
